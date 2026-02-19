@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.hpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:34 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/13 13:45:03 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 19:37:38 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,16 @@
 class Bureaucrat {
     private:
         const std::string _name;
-        int _grade;
+        size_t _grade;
     public:
         Bureaucrat(void);
-        Bureaucrat(const std::string& name, int grade);
+        Bureaucrat(const std::string& name, size_t grade);
         Bureaucrat(Bureaucrat& copy);
         Bureaucrat &operator=(Bureaucrat& copy);
         ~Bureaucrat(void);
-        const std::string getName(void) const;
+        const std::string& getName(void) const;
         void gradeDecrement(void);
-        int getGrade(void) const;
+        size_t getGrade(void) const;
         void gradeIncrement(void);
         class GradeTooHighException : public std::exception {
             const char* what() const throw();

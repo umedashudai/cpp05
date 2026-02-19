@@ -3,14 +3,15 @@ SRC = main.cpp Bureaucrat.cpp
 OBJ = $(SRC:%.cpp=%.o)
 FLAG =  -Wall -Wextra -Werror -std=c++98 -pedantic
 RM = rm -f
+CC = c++
 
 %.o: %.cpp
-	$(CXX) $(FLAG) -c $^ -o $@
+	$(CC) $(FLAG) -c $^ -o $@
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CXX) $(FLAG) $^ -o $@
+	$(CC) $(FLAG) $^ -o $@
 
 clean:
 	$(RM) $(OBJ)

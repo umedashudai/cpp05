@@ -3,41 +3,87 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:30 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/09 16:04:05 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 15:36:15 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "AForm.hpp"
 #include "Bureaucrat.hpp"
+#include "Intern.hpp"
+#include "PresidentialPardonForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "ShrubberyCreationForm.hpp"
 
-int main(void) {
-    try {
-        std::cout << "ok Bureaucrat 150" << std::endl;
-        Bureaucrat ok("ok", 150);
-        std::cout << "ok" << std::endl;
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
+int main() {
+  // Shubbery
+  std::cout << "\n------------------------------" << std::endl;
+  try {
+    Bureaucrat brct("Shrubbery", 50);
+    ShrubberyCreationForm form("shrubbery_form");
+    std::cout << "\033[32m" << "Shrubbery :" << "\033[0m" << brct.getGrade()
+              << "\nForm :" << "sign=" << form.getGradeToSign()
+              << form.getGradeToSign() << " execute=" << form.getGradeToExecute()
+              << std::endl;
+    brct.signForm(form);
+    form.execute(brct);
+  } catch (std::exception &e) {
+    std::cout << e.what() << std::endl;
+  }
 
-    try {
-        std::cout << "ko Bureacrat 151" << std::endl;
-        Bureaucrat under("under", 151);
-        std::cout << "ok" << std::endl;
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-    
-    try {
-        std::cout << "ko Buraucrat 0" << std::endl;
-        Bureaucrat over("over", 0);
-        std::cout << "ok" << std::endl;
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-    return 0;
+  // Robotomy
+  std::cout << "\n------------------------------" << std::endl;
+  try {
+    Bureaucrat brct("robotomy", 5);
+    RobotomyRequestForm form("robotomy_form");
+    std::cout << "\033[35m" << "Robotomy :" << "\033[0m" << brct.getGrade()
+              << "\nForm :" << "sign=" << form.getGradeToSign()
+              << " execute=" << form.getGradeToExecute() << std::endl;
+    brct.signForm(form);
+    form.execute(brct);
+  } catch (std::exception &e) {
+    std::cout << e.what() << std::endl;
+  }
+
+  // President
+  std::cout << "\n------------------------------" << std::endl;
+  try {
+    Bureaucrat brct("president", 5);
+    PresidentialPardonForm form("president_form");
+    std::cout << "\033[31m" << "President :" << "\033[0m" << brct.getGrade()
+              << "\nForm :" << "sign=" << form.getGradeToSign()
+              << " execute=" << form.getGradeToExecute()
+              << std::endl;
+    brct.signForm(form);
+    form.execute(brct);
+  } catch (std::exception &e) {
+    std::cout << e.what() << std::endl;
+  }
+
+  std::cout << "\n------------------------------" << std::endl;
+  
+  //Intern
+  try{
+    Bureaucrat brct("president", 5);
+    std::cout << "\033[36m" << "Intern" << "\033[0m" << std::endl;
+    Intern someRandomIntern;
+    AForm *rrf;
+
+    // robortomy request
+    // shrubbery creation
+    // presidential pardon
+
+    rrf = someRandomIntern.makeForm("presidential pardon", "Bender");
+    std::cout << "file name is :" << rrf->getName() << std::endl;
+	
+    brct.signForm(*rrf);
+    rrf->execute(brct);
+	
+    delete rrf;
+  } catch (std::exception &e) {
+    std::cout << e.what() << std::endl;
+  }
 }
+

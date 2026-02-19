@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ShrubberyCreationForm.cpp                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 20:21:39 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/09 20:51:45 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:24:03 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void ShrubberyCreationForm::execute(Bureaucrat const & executor) const {
     if (!this->getSigned())
         throw NotSigned();
     if (executor.getGrade() <= this->getGradeToExecute()) {
+        std::cout << "in if\n";
         std::ofstream ofs(filename.c_str());
         if (!ofs.is_open())
             throw NotOpenException();

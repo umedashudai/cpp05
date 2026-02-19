@@ -3,20 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.hpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:34 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/13 13:54:17 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 13:56:48 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef BUREAUCRAT_HPP
-# define BUREAUCRAT_HPP
+#ifndef BUREAUCRAT
+# define BUREAUCRAT
 
 #include <string>
 #include <iostream>
 #include <stdexcept>
 #include "Form.hpp"
+
+class Form;
 
 class Bureaucrat {
     private:
@@ -24,23 +26,21 @@ class Bureaucrat {
         size_t _grade;
     public:
         Bureaucrat(void);
+        Bureaucrat(const std::string& name, size_t grade);
+        Bureaucrat(const Bureaucrat& copy);
+        Bureaucrat &operator=(const Bureaucrat& copy);
         ~Bureaucrat(void);
-        Bureaucrat(const std::string &name, int grade);
-        Bureaucrat(Bureaucrat& copy);
-        Bureaucrat& operator=(Bureaucrat& copy);
-        void signForm(Form& obj) const;
-        const std::string getName(void) const;
+        const std::string& getName(void) const;
         void gradeDecrement(void);
         size_t getGrade(void) const;
         void gradeIncrement(void);
         class GradeTooHighException : public std::exception {
-            public:
             const char* what() const throw();
         };
         class GradeTooLowException : public std::exception {
-            public:
             const char* what() const throw();
         };
+        void signForm(Form& form) const;
 };
 
 std::ostream& operator<<(std::ostream& os, Bureaucrat& obj);

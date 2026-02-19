@@ -3,41 +3,62 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:30 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/09 16:04:05 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 14:07:31 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
-int main(void) {
-    try {
-        std::cout << "ok Bureaucrat 150" << std::endl;
-        Bureaucrat ok("ok", 150);
-        std::cout << "ok" << std::endl;
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
+#define RESET   "\033[0m"
+#define RED     "\033[31m"
+#define GREEN   "\033[32m"
+#define YELLOW  "\033[33m"
+#define BLUE    "\033[34m"
+#define MAGENTA "\033[35m"
+#define CYAN    "\033[36m"
+#define WHITE   "\033[37m"
 
-    try {
-        std::cout << "ko Bureacrat 151" << std::endl;
-        Bureaucrat under("under", 151);
-        std::cout << "ok" << std::endl;
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-    
-    try {
-        std::cout << "ko Buraucrat 0" << std::endl;
-        Bureaucrat over("over", 0);
-        std::cout << "ok" << std::endl;
-    }
-    catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-    return 0;
+int main (){
+	std::cout << CYAN << "------------------------------" << RESET << std::endl;
+	try {
+		Form Cfile("Cfile", 151);
+	}
+	catch(std::exception &e){
+		std::cout << e.what() << std::endl;
+	}
+	std::cout << CYAN << "------------------------------" << RESET << std::endl;
+	std::cout << GREEN << "Bureaucrat b1, grade:100" << RESET << std::endl;
+	std::cout << GREEN << "file A, grade:75" << RESET << std::endl;
+	Bureaucrat b1("b1", 100);
+	Form Afile("A");
+	try{
+		b1.signForm(Afile);
+        std::cout << std:: endl;
+	}
+	catch(std::exception &e){
+		std::cout << e.what() << std::endl;
+	}
+	std::cout << CYAN << "------------------------------" << RESET << std::endl;
+	std::cout << GREEN << "Bureaucrat b2, grade:50" << RESET << std::endl;
+	std::cout << GREEN << "file B,grade:75" << RESET << std::endl;
+	Bureaucrat b2("b2", 50);
+	Form Bfile("B");
+	try{
+		b2.signForm(Afile);
+        std::cout << std::endl;
+	}
+	catch(std::exception &e){
+		std::cout << e.what() << std::endl;
+	}
+	std::cout << CYAN << "------------------------------" << RESET << std::endl;
+	Afile = Bfile;
+	std::cout << GREEN << "Afile = Bfile" << RESET << std::endl;
+	std::cout << b1;
+	std::cout << Afile << std::endl;
+	std::cout << Bfile << std::endl;
+
 }

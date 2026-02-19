@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PresidentialPardonForm.cpp                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 16:11:58 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/10 16:26:16 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:38:17 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 PresidentialPardonForm::PresidentialPardonForm(void) : AForm("President_form", 25, 5) {}
 
-PresidentialPardonForm::PresidentialPardonForm(const std::string& name) : AForm("President_form", 25, 5) {}
+PresidentialPardonForm::PresidentialPardonForm(const std::string& name) : AForm(name, 25, 5) {}
 
 void PresidentialPardonForm::execute(Bureaucrat const& executor) const {
     if (this->getSigned())

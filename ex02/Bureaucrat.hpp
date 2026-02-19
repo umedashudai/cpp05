@@ -3,20 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.hpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:34 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/13 13:55:43 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 14:34:06 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef BUREAUCRAT_HPP
-# define BUREAUCRAT_HPP
+#ifndef BUREAUCRAT
+# define BUREAUCRAT
 
 #include <string>
 #include <iostream>
 #include <stdexcept>
 #include "AForm.hpp"
+
+class AForm;
 
 class Bureaucrat {
     private:
@@ -24,24 +26,22 @@ class Bureaucrat {
         size_t _grade;
     public:
         Bureaucrat(void);
+        Bureaucrat(const std::string& name, size_t grade);
+        Bureaucrat(const Bureaucrat& copy);
+        Bureaucrat &operator=(const Bureaucrat& copy);
         ~Bureaucrat(void);
-        Bureaucrat(Bureaucrat& copy);
-        Bureaucrat& operator=(Bureaucrat& copy);
-        Bureaucrat(const std::string &name, int grade);
-        void signForm(AForm& obj) const;
-        void executeForm(AForm const & form) const;
-        const std::string getName(void) const;
+        const std::string& getName(void) const;
         void gradeDecrement(void);
         size_t getGrade(void) const;
         void gradeIncrement(void);
         class GradeTooHighException : public std::exception {
-            public:
             const char* what() const throw();
         };
         class GradeTooLowException : public std::exception {
-            public:
             const char* what() const throw();
         };
+        void signForm(AForm& form) const;
+        void executeForm(AForm const & form) const;
 };
 
 std::ostream& operator<<(std::ostream& os, Bureaucrat& obj);

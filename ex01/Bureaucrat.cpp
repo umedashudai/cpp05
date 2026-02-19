@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:32 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/13 13:53:29 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 14:04:00 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,32 +14,22 @@
 
 Bureaucrat::Bureaucrat(void) : _name("default"), _grade(150) {}
 
-Bureaucrat::~Bureaucrat(void) {}
-
-Bureaucrat::Bureaucrat(const std::string &name, int grade) : _name(name), _grade(grade) {
+Bureaucrat::Bureaucrat(const std::string& name, size_t grade) : _name(name), _grade(grade) {
     if (grade < 1)
         throw GradeTooHighException();
     if (grade > 150)
         throw GradeTooLowException();
 }
 
-Bureaucrat::Bureaucrat(Bureaucrat& copy) : _name(copy._name), _grade(copy._grade) {}
+Bureaucrat::Bureaucrat(const Bureaucrat& copy) : _name(copy._name), _grade(copy._grade) {}
 
-Bureaucrat& Bureaucrat::operator=(Bureaucrat& copy) {
+Bureaucrat& Bureaucrat::operator=(const Bureaucrat& copy) {
     if (this != &copy)
-        *this = copy;
+        _grade = copy._grade;
     return *this;
 }
 
-void Bureaucrat::signForm(Form& obj) const {
-    try {
-        obj.beSigned(*this);
-        std::cout << _name << " signed" << std::endl; 
-    }
-    catch (std::exception& e) {
-        std::cout << _name << " couldn't sign " << obj.getName() << " bucause "  << e.what() << std::endl; 
-    }
-}
+Bureaucrat::~Bureaucrat(void) {}
 
 const char *Bureaucrat::GradeTooHighException::what(void) const throw() {
     return "grade too high exception";
@@ -49,7 +39,7 @@ const char  *Bureaucrat::GradeTooLowException::what(void) const throw() {
     return "grade too low exception";
 }
 
-const std::string Bureaucrat::getName(void) const {
+const std::string& Bureaucrat::getName(void) const {
     return _name;
 }
 
@@ -70,6 +60,16 @@ void Bureaucrat::gradeDecrement(void) {
 }
 
 std::ostream& operator<<(std::ostream& os, Bureaucrat& obj) {
-    os << obj.getName() << ", bureaucrat grade " << obj.getGrade() << std::endl;
+    os << obj.getName() << ", bureaucrat grade " << obj.getGrade() << ".";
     return os;
+}
+
+void Bureaucrat::signForm(Form& form) const {
+    try {
+        form.beSigned(*this);
+        std::cout << this->getName() << " signed " << form.getName() << ".";
+    }
+    catch (const std::exception& e) {
+        std::cout << this->getName() << " couldn't sign " << form.getName() << " because " << e.what() << ".";
+    }
 }

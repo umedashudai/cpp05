@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   Intern.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 17:41:29 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/10 17:56:56 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:39:00 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Intern.hpp"
-
-
 
 Intern::Intern(void) {}
 
@@ -34,5 +32,5 @@ AForm *Intern::makeForm(const std::string name, const std::string form) const {
 }
 
 const char *Intern::NoSuchForm::what() const throw() {
-  return ("no such form");
+  return "no such form";
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Form.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 16:11:09 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/13 14:08:45 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 13:50:35 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 #include <string>
 #include "Bureaucrat.hpp"
 
+class Bureaucrat;
+
 class Form {
     private:
         const std::string _name;
@@ -24,12 +26,17 @@ class Form {
         bool _signed;
     public:
         Form(void);
+        Form(const std::string& name);
+        Form(const std::string& name, const size_t gradeToSign);
         Form(const std::string& name, const size_t gradeToSign, const size_t gradeToExecute);
+        Form(const Form& copy);
+        Form &operator=(const Form& copy);
+        ~Form(void);
         void beSigned(const Bureaucrat& obj);
         const std::string getName(void) const;
-        const size_t getGradeToSign(void) const;
-        const size_t getGradeToExecute(void) const;
-        const bool getSigned(void) const;
+        size_t getGradeToSign(void) const;
+        size_t getGradeToExecute(void) const;
+        bool getSigned(void) const;
         class GradeTooHighException : public std::exception {
             const char *what() const throw();
         };

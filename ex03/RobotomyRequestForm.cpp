@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   RobotomyRequestForm.cpp                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 21:10:12 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/10 15:56:12 by shuu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:38:35 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ void RobotomyRequestForm::execute(Bureaucrat const& executor) const {
         throw NotSigned();
     if (executor.getGrade() <= this->getGradeToExecute()) {
         std::cout << "ZZZZZZZZZZZZZZZZZZZZZZZ!!!!" << std::endl;
-        std::srand(std::time(nullptr));
+        std::srand(std::time(NULL));
         if (std::rand() % 2) {
-            std::cout << this->getName() + "has been robotomized successfull" << std::endl;
+            std::cout << this->getName() + "has been robotomized successfull." << std::endl;;
         }
         else
             throw FailRobotomy();
@@ -31,5 +31,5 @@ void RobotomyRequestForm::execute(Bureaucrat const& executor) const {
 }
 
 const char *RobotomyRequestForm::FailRobotomy::what() const throw() {
-    return "Robotomy failed.";
+    return "Robotomy failed";
 }
