@@ -1,0 +1,33 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Intern.hpp                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: shuu <shuu@student.42.fr>                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/10 17:33:39 by shuu              #+#    #+#             */
+/*   Updated: 2026/02/10 17:53:49 by shuu             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef INTERN_HPP
+# define INTERN_HPP
+
+#include "AForm.hpp"
+#include "AForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
+#include "ShrubberyCreationForm.hpp"
+
+class Intern {
+    public:
+        Intern();
+        ~Intern();
+        AForm *makeForm(const std::string name, const std::string form) const;
+        class NoSuchForm : public std::exception {
+            public:
+                const char *what() const throw();
+        };
+};
+
+#endif
