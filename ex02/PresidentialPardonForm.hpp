@@ -6,7 +6,7 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 16:02:03 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 14:35:20 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 15:17:07 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,9 @@ class PresidentialPardonForm : public AForm {
     public:
         PresidentialPardonForm();
         PresidentialPardonForm(const std::string& name);
+        PresidentialPardonForm(const PresidentialPardonForm& copy);
+        PresidentialPardonForm& operator=(const PresidentialPardonForm& copy);
+        ~PresidentialPardonForm(void);
         void execute(Bureaucrat const& executor) const;
 };
 

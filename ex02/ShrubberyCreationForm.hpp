@@ -6,7 +6,7 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 20:01:26 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 14:35:35 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 15:16:16 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,12 @@
 #include <fstream>
 
 class ShrubberyCreationForm : public AForm {
-        private:
-            ShrubberyCreationForm(void);
         public:
+            ShrubberyCreationForm(void);
             ShrubberyCreationForm(const std::string& name);
+            ShrubberyCreationForm & operator=(const ShrubberyCreationForm & copy);
+		    ShrubberyCreationForm(const ShrubberyCreationForm & copy);
+		    ~ShrubberyCreationForm();
             void execute(Bureaucrat const & executor) const;
             class NotOpenException : public std::exception {
                 public:

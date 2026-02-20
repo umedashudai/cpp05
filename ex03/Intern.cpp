@@ -6,13 +6,21 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 17:41:29 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 20:39:00 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 14:27:58 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Intern.hpp"
 
 Intern::Intern(void) {}
+
+Intern::Intern(const Intern &intern){*this = intern;}
+
+Intern &Intern::operator=(const Intern &intern){
+	if(this != &intern) {
+	}
+	return (*this);
+}
 
 Intern::~Intern(void) {}
 

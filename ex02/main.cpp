@@ -6,7 +6,7 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:30 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 20:37:03 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 15:16:38 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,42 +16,33 @@
 #include "RobotomyRequestForm.hpp"
 #include "AForm.hpp"
 
-#define RESET   "\033[0m"
-#define RED     "\033[31m"
-#define GREEN   "\033[32m"
-#define YELLOW  "\033[33m"
-#define BLUE    "\033[34m"
-#define MAGENTA "\033[35m"
-#define CYAN    "\033[36m"
-#define WHITE   "\033[37m"
-
 int main (){
 	//Shubbery
 	try{
 		Bureaucrat brct("Shrubbery", 1);
 		ShrubberyCreationForm form("shrubbery_form");
-		std::cout << MAGENTA << "Shrubbery" << RESET << std::endl;
-		std::cout << GREEN << "Bureaucrat grade:"  << brct.getGrade() << RESET << std::endl;
-		std::cout << GREEN << "Form :" << "sign=" << form.getGradeToSign() << " execute=" << form.getGradeToExecute() << RESET<< std::endl;
-		std::cout << GREEN << "sign" << RESET << std::endl;
+		std::cout  << "Shrubbery" << std::endl;
+		std::cout  << "Bureaucrat grade:" << brct.getGrade() << std::endl;
+		std::cout  << "Form :" << "sign=" << form.getGradeToSign() << " execute=" << form.getGradeToExecute() << std::endl;
+		std::cout  << "sign" << std::endl;
 		brct.signForm(form);
-		std::cout << GREEN << "ecxecute" << RESET << std::endl;
+		std::cout << "ecxecute" << std::endl;
 		form.execute(brct);
 	}
 	catch(std::exception &e){
 		std::cout << e.what() << std::endl;
 	}
-	std::cout << YELLOW << "------------------------------" << RESET<< std::endl;
+	std::cout << "------------------------------"<< std::endl;
     //Robotomy
 	try{
 		Bureaucrat brct("Robotomy", 5);
 		RobotomyRequestForm form("shrubbery_form");
-		std::cout << MAGENTA << "Robotomy" << RESET << std::endl;
-		std::cout << GREEN << "Bureaucrat grade:"  << brct.getGrade() << RESET << std::endl;
-		std::cout << GREEN << "Form :" << "sign=" << form.getGradeToSign() << " execute=" << form.getGradeToExecute() << RESET<< std::endl;
-		std::cout << GREEN << "sign" << RESET << std::endl;
+		std::cout  << "Robotomy" << std::endl;
+		std::cout  << "Bureaucrat grade:" << brct.getGrade() << std::endl;
+		std::cout  << "Form :" << "sign=" << form.getGradeToSign() << " execute=" << form.getGradeToExecute()<< std::endl;
+		std::cout  << "sign" << std::endl;
 		brct.signForm(form);
-		std::cout << GREEN << "ecxecute" << RESET << std::endl;
+		std::cout << "ecxecute" << std::endl;
 		form.execute(brct);
 	}
 	catch(std::exception &e){
@@ -59,16 +50,16 @@ int main (){
 	}
 
 	//President
-	std::cout << YELLOW << "------------------------------" << std::endl;
+	std::cout << "------------------------------" << std::endl;
 	try{
 		Bureaucrat brct("President", 5);
 		PresidentialPardonForm form("shrubbery_form");
-		std::cout << MAGENTA << "President" << RESET << std::endl;
-		std::cout << GREEN << "Bureaucrat grade:"  << RESET<< brct.getGrade() << std::endl;
-		std::cout << GREEN << "Form :" << RESET << "sign=" << form.getGradeToSign() << " execute=" << form.getGradeToExecute() << RESET<< std::endl;
-		std::cout << GREEN << "sign" << RESET << std::endl;
+		std::cout  << "President" << std::endl;
+		std::cout  << "Bureaucrat grade:" << brct.getGrade() << std::endl;
+		std::cout  << "Form :" << "sign=" << form.getGradeToSign() << " execute=" << form.getGradeToExecute()<< std::endl;
+		std::cout  << "sign" << std::endl;
 		brct.signForm(form);
-		std::cout << GREEN << "ecxecute" << RESET << std::endl;
+		std::cout << "ecxecute" << std::endl;
 		form.execute(brct);
 	}
 	catch(std::exception &e){

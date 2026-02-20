@@ -6,7 +6,7 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 20:21:39 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 20:24:03 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 15:19:36 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,24 @@ ShrubberyCreationForm::ShrubberyCreationForm(void) : AForm("Shrubery", 145, 137)
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string& name) : AForm(name, 145, 137) {}
 
+ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &copy) {
+  if (this != &copy) {
+    AForm::operator=(copy);
+  }
+  return (*this);
+}
+
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &copy)
+    : AForm(copy) {}
+
+ShrubberyCreationForm::~ShrubberyCreationForm() {}
+
 void ShrubberyCreationForm::execute(Bureaucrat const & executor) const {
     std::string filename = this->getName() + "_shrubbery";
     
     if (!this->getSigned())
         throw NotSigned();
     if (executor.getGrade() <= this->getGradeToExecute()) {
-        std::cout << "in if\n";
         std::ofstream ofs(filename.c_str());
         if (!ofs.is_open())
             throw NotOpenException();

@@ -6,7 +6,7 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 21:03:45 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 14:44:42 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 16:14:16 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,12 @@
 #include <ctime>
 
 class RobotomyRequestForm : public AForm {
-    private:
-        RobotomyRequestForm(void);
     public:
+        RobotomyRequestForm(void);
         RobotomyRequestForm(const std::string& name);
+        RobotomyRequestForm & operator=(const RobotomyRequestForm & copy);
+		RobotomyRequestForm(const RobotomyRequestForm & copy);
+		~RobotomyRequestForm(void);
         void execute(Bureaucrat const& executor) const;
         class FailRobotomy : public std::exception {
             public:

@@ -6,7 +6,7 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 17:26:32 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 14:04:00 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 14:58:13 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,9 +67,9 @@ std::ostream& operator<<(std::ostream& os, Bureaucrat& obj) {
 void Bureaucrat::signForm(Form& form) const {
     try {
         form.beSigned(*this);
-        std::cout << this->getName() << " signed " << form.getName() << ".";
+        std::cout << this->getName() << " signed " << form.getName() << "." << std::endl;
     }
     catch (const std::exception& e) {
-        std::cout << this->getName() << " couldn't sign " << form.getName() << " because " << e.what() << ".";
+        std::cout << this->getName() << " couldn't sign " << form.getName() << " because " << e.what() << "." << std::endl;;
     }
 }

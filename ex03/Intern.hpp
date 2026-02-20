@@ -6,7 +6,7 @@
 /*   By: sumedai <sumedai@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 17:33:39 by shuu              #+#    #+#             */
-/*   Updated: 2026/02/19 15:36:23 by sumedai          ###   ########.fr       */
+/*   Updated: 2026/02/20 14:27:08 by sumedai          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ class Intern {
     public:
         Intern();
         ~Intern();
+        Intern(const Intern &intern);
+        Intern &operator=(const Intern &intern);
         AForm *makeForm(const std::string name, const std::string form) const;
         class NoSuchForm : public std::exception {
             public:
